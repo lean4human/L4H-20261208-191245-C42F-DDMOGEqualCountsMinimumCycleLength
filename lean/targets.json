@@ -24,6 +24,30 @@
           "value": "当饰件的环数等于其在指定差分距离魔术底图上接触的相异顶点数时，确定每个正整数环数对应的最小共同环长。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes s=1 and n=s as well as edgeless and disconnected bases. The definition of feasible lengths begins at three.",
+        "correspondence": {
+          "conclusion": "Length four is feasible and every feasible common cycle length is at least four.",
+          "correspondence": "The product Fin s × Fin L encodes the disjoint directed cycles. The sum type preserves disjointness and the stated joined labeling and cross arcs. IsLeast gives the exact extremum.",
+          "definitions": "Finite oriented simple graphs, consecutive DDM labels, p disjoint directed L-cycles, the weighted sum at shift zero, and the distinct base vertices adjacent to the ornament.",
+          "hypotheses": "Positive s, a specified finite oriented DDM base with its given labeling, base order n≥s and L≥3 in the feasibility predicate.",
+          "reviewer": "site-review-I90BCrWTfPoY0Jy1ZnpaEumFyYibOdGl4yFbhaAXBF8",
+          "scope": "The p=s parameter range of Question 1.10 on each eligible fixed labeled base. Question 1.9 at L=4 minimizes cycle count. In general Question 1.10, p and s vary independently and the catalog's general target searches lengths on varying bases.",
+          "source_statement": "arXiv:2611.10196v1, §1.2, Question 1.10 (PDF p. 4), at p=s for arbitrary s≥1. Definitions 1.1–1.2 and 1.4–1.5 specify the labeling, unshifted sum and attachments."
+        },
+        "dependencies": "The pinned formal declaration is DDMOGSquareDiagonal.square_ornaments_and_diagonal. Its fixed-base square equivalence gives attainment and its equal-count lower-bound clause excludes any shorter feasible length.",
+        "domains": "Natural cycle counts, cycle lengths and cardinalities. Finite vertex types and integer labels with consecutive positive ranges.",
+        "evidence": {
+          "audit_sha256": "f4c613923d633bee976e75c4bfd6e4e40ceae7619e777334c27376189f564a69",
+          "owner_pull_request": 1,
+          "proposal_sha256": "53f381058786487520e3da23d56a013a1e2b2e4c33d2424f862959ceb45b578b"
+        },
+        "nonvacuity": "Edgeless bases of order s always supply eligible bases. The formal proof constructs a length-four ornament on every eligible base.",
+        "preparer": "site-publication-faa88fa00582237ee3d5af05021aec64a72879a5",
+        "reviewer": "site-review-I90BCrWTfPoY0Jy1ZnpaEumFyYibOdGl4yFbhaAXBF8",
+        "source_sha256": "332c3f4612487a793694d277c04faf16179d189a772a7dd061d9c51199a74588",
+        "target_digest": "c09136d38c6fe9322699f70bd8a749c46aed3221e00d72af1e4378d084c30b97"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "faa88fa00582237ee3d5af05021aec64a72879a5",
         "sha256": "332c3f4612487a793694d277c04faf16179d189a772a7dd061d9c51199a74588"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c09136d38c6fe9322699f70bd8a749c46aed3221e00d72af1e4378d084c30b97"
     }
   }
