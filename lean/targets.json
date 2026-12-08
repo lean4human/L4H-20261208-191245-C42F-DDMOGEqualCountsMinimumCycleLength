@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-191245-C42F-DDMOGEqualCountsMinimumCycleLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In Question 1.10, set $p=s$ for an arbitrary positive integer $s$. Fix a finite difference distance magic oriented base $G$ of order $n\\ge s$ and its specified difference distance magic (DDM) labeling. A common length $L\\ge 3$ is feasible on this base if $s$ vertex-disjoint directed $L$-cycles form an ornament with exactly $s$ distinct attachment vertices on $G$. Prove that the least feasible common length on every such base is $4$.",
+          "title": "Minimum directed cycle length of an ornament with equal cycle and attachment counts",
+          "value": "Determines the least common cycle length for any positive number of cycles when the ornament must touch that same number of distinct vertices of a specified DDM base."
+        },
+        "zh": {
+          "statement": "在问题 1.10 中，取任意正整数 $s$ 并令 $p=s$。固定一个有 $n\\ge s$ 个顶点的有限差分距离魔术有向底图 $G$，以及它的指定差分距离魔术标号。若 $s$ 个顶点两两不交的有向 $L$ 环能在该底图上构成恰有 $s$ 个相异连接点的饰件，则称共同环长 $L\\ge 3$ 在该底图上可行。证明在每个这样的底图上，最小可行共同环长都是 $4$。",
+          "title": "环数等于连接点数时饰件的最短有向环长",
+          "value": "当饰件的环数等于其在指定差分距离魔术底图上接触的相异顶点数时，确定每个正整数环数对应的最小共同环长。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKailyn Lort",
+          "Allison Ripperger",
+          "Zach Wilcher"
+        ],
+        "locator": "arXiv:2611.10196v1, Section 1.2, Question 1.10 at p = s, PDF p. 4. Definitions 1.4–1.5 specify the unshifted weighted sum.",
+        "path": "README.md",
+        "prior_credit": "Aceska, Lort, Ripperger and Wilcher pose Question 1.10. For the diagonal instance p = s = 1, their Proposition 2.5 rules out other lengths and Figure 9a exhibits a single four-cycle ornament. TrureTuring's square_ornaments_and_diagonal at revision b89bb4cfce96ac716857dc8d6ff588befbf65ffd gives four-cycle attainment and the lower bound for all positive equal counts on the specified bases.",
+        "revision": "faa88fa00582237ee3d5af05021aec64a72879a5",
+        "sha256": "332c3f4612487a793694d277c04faf16179d189a772a7dd061d9c51199a74588"
+      },
+      "state": "preparing",
+      "target_digest": "c09136d38c6fe9322699f70bd8a749c46aed3221e00d72af1e4378d084c30b97"
+    }
+  }
 }
