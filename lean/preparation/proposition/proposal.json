@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In Question 1.10, set $p=s$ for an arbitrary positive integer $s$. Fix a finite difference distance magic oriented base $G$ of order $n\\ge s$ and its specified difference distance magic (DDM) labeling.",
+      "id": "fixed-base",
+      "lean_fragment": "∀ (s : ℕ), 0 < s → ∀ {V : Type} [Fintype V] (G : Digraph V) (g : V → ℤ),\n    Std.Asymm G.Adj → DDMOGEqualCounts.IsDDMLabeling G g → s ≤ Fintype.card V →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All cycles are disjoint from the base, and their vertices together are labeled bijectively by $n+1,\\ldots,n+sL$.",
+      "id": "cycles-and-labeling",
+      "lean_fragment": "⟨fun x y => y = (x.1, x.2 + 1)⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cycle vertex of weight $+a$ sends an arc to the base vertex labeled $a$, and one of weight $-a$ receives an arc from that vertex.",
+      "id": "unshifted-weighted-sum",
+      "lean_fragment": "| .inl v, .inl u => G.Adj v u\n    | .inr x, .inr y => H.Adj x y\n    | .inl v, .inr x => weight H h x = -g v\n    | .inr x, .inl v => weight H h x = g v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The $s$ attachment vertices are the distinct base vertices incident to at least one arc between the base and the ornament.",
+      "id": "attachment-count",
+      "lean_fragment": "(Finset.univ.filter fun v => ∃ x,\n    joined.Adj (.inl v) (.inr x) ∨ joined.Adj (.inr x) (.inl v)).card = s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the least feasible common length on every such base is $4$.",
+      "id": "least-common-length",
+      "lean_fragment": "IsLeast (DDMOGEqualCounts.feasibleLengths s G g) 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-faa88fa00582237ee3d5af05021aec64a72879a5",
+  "reading": {
+    "en": {
+      "contribution": "For every positive s and every specified finite oriented DDM base of order at least s, s directed squares can attach at exactly s distinct vertices and s directed triangles cannot. The minimum common length is four.",
+      "credit": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher pose Question 1.10 in arXiv:2611.10196v1. Proposition 2.5 and the construction at j=1 in Corollary 2.6 give the single-site case, illustrated in Figure 9(a). Figure 6(a) gives two-square attainment at two sites for n≥3. Corollary 2.9 gives the existential minimum for four sites and four cycles. Proposition 2.7 constructs six squares at six sites for n≥11. TrureTuring supplies the uniform proof on the stated bases at b89bb4cfce96ac716857dc8d6ff588befbf65ffd.",
+      "motivation": "Question 1.10 asks for the smallest common directed-cycle length at prescribed cycle and attachment counts. Here the counts are equal and the labeled base is fixed.",
+      "statement": "In Question 1.10, set $p=s$ for an arbitrary positive integer $s$. Fix a finite difference distance magic oriented base $G$ of order $n\\ge s$ and its specified difference distance magic (DDM) labeling. A common length $L\\ge 3$ is feasible on this base if $s$ vertex-disjoint directed $L$-cycles form an ornament with exactly $s$ distinct attachment vertices on $G$. Prove that the least feasible common length on every such base is $4$.",
+      "title": "Minimum directed cycle length of an ornament with equal cycle and attachment counts"
+    },
+    "zh": {
+      "contribution": "对任意正整数 s 和每个阶数至少为 s 的指定差分距离魔术有向底图，s 个有向四环能恰好接到 s 个相异顶点，s 个有向三环无法做到。因此最短共同环长为 4。",
+      "credit": "Roza Aceska、McKailyn Lort、Allison Ripperger 与 Zach Wilcher 在 arXiv:2611.10196v1 提出问题 1.10。命题 2.5 与推论 2.6 中 j=1 的构造给出单连接点情形，图 9(a) 展示这一例子。图 6(a) 在 n≥3 时给出两个四环、两个连接点的构造。推论 2.9 确定环数和连接点数均为 4 时在某个底图上的最短长度。命题 2.7 在 n≥11 时给出六个四环、六个连接点的构造。TrureTuring 在固定提交 b89bb4cfce96ac716857dc8d6ff588befbf65ffd 给出适用于本题全部底图的证明。",
+      "motivation": "问题 1.10 询问环数和连接点数给定时的最短共同有向环长。这里取两数相等，并给定带标号的底图。",
+      "statement": "在问题 1.10 中，取任意正整数 $s$ 并令 $p=s$。固定一个有 $n\\ge s$ 个顶点的有限差分距离魔术有向底图 $G$，以及它的指定差分距离魔术标号。若 $s$ 个顶点两两不交的有向 $L$ 环能在该底图上构成恰有 $s$ 个相异连接点的饰件，则称共同环长 $L\\ge 3$ 在该底图上可行。证明在每个这样的底图上，最小可行共同环长都是 $4$。",
+      "title": "环数等于连接点数时饰件的最短有向环长"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-191245-C42F-DDMOGEqualCountsMinimumCycleLength",
+  "review_scope": {
+    "boundary_cases": "The target includes s=1 and n=s as well as edgeless and disconnected bases. The definition of feasible lengths begins at three.",
+    "correspondence": {
+      "conclusion": "Length four is feasible and every feasible common cycle length is at least four.",
+      "correspondence": "The product Fin s × Fin L encodes the disjoint directed cycles. The sum type preserves disjointness and the stated joined labeling and cross arcs. IsLeast gives the exact extremum.",
+      "definitions": "Finite oriented simple graphs, consecutive DDM labels, p disjoint directed L-cycles, the weighted sum at shift zero, and the distinct base vertices adjacent to the ornament.",
+      "hypotheses": "Positive s, a specified finite oriented DDM base with its given labeling, base order n≥s and L≥3 in the feasibility predicate.",
+      "reviewer": "site-review-I90BCrWTfPoY0Jy1ZnpaEumFyYibOdGl4yFbhaAXBF8",
+      "scope": "The p=s parameter range of Question 1.10 on each eligible fixed labeled base. Question 1.9 at L=4 minimizes cycle count. In general Question 1.10, p and s vary independently and the catalog's general target searches lengths on varying bases.",
+      "source_statement": "arXiv:2611.10196v1, §1.2, Question 1.10 (PDF p. 4), at p=s for arbitrary s≥1. Definitions 1.1–1.2 and 1.4–1.5 specify the labeling, unshifted sum and attachments."
+    },
+    "dependencies": "The pinned formal declaration is DDMOGSquareDiagonal.square_ornaments_and_diagonal. Its fixed-base square equivalence gives attainment and its equal-count lower-bound clause excludes any shorter feasible length.",
+    "domains": "Natural cycle counts, cycle lengths and cardinalities. Finite vertex types and integer labels with consecutive positive ranges.",
+    "nonvacuity": "Edgeless bases of order s always supply eligible bases. The formal proof constructs a length-four ornament on every eligible base.",
+    "preparer": "site-publication-faa88fa00582237ee3d5af05021aec64a72879a5",
+    "reviewer": "site-review-I90BCrWTfPoY0Jy1ZnpaEumFyYibOdGl4yFbhaAXBF8",
+    "source_sha256": "332c3f4612487a793694d277c04faf16179d189a772a7dd061d9c51199a74588",
+    "target_digest": "c09136d38c6fe9322699f70bd8a749c46aed3221e00d72af1e4378d084c30b97"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger",
+      "Zach Wilcher"
+    ],
+    "locator": "arXiv:2611.10196v1, Section 1.2, Question 1.10 at p = s, PDF p. 4. Definitions 1.4–1.5 specify the unshifted weighted sum.",
+    "path": "README.md",
+    "prior_credit": "Aceska, Lort, Ripperger and Wilcher pose Question 1.10. For the diagonal instance p = s = 1, their Proposition 2.5 rules out other lengths and Figure 9a exhibits a single four-cycle ornament. TrureTuring's square_ornaments_and_diagonal at revision b89bb4cfce96ac716857dc8d6ff588befbf65ffd gives four-cycle attainment and the lower bound for all positive equal counts on the specified bases.",
+    "revision": "faa88fa00582237ee3d5af05021aec64a72879a5",
+    "sha256": "332c3f4612487a793694d277c04faf16179d189a772a7dd061d9c51199a74588"
+  },
+  "source_digest": "332c3f4612487a793694d277c04faf16179d189a772a7dd061d9c51199a74588",
+  "sources": {
+    "README.md": {
+      "sha256": "332c3f4612487a793694d277c04faf16179d189a772a7dd061d9c51199a74588"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Digraph.Orientation\nimport Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Data.Int.Interval\nimport Mathlib.Tactic\n\nopen scoped BigOperators\n\nopen Classical in\n/-- The weight is the incoming label sum minus the outgoing label sum. -/\nnoncomputable def DDMOGEqualCounts.weight {V : Type} [Fintype V]\n    (G : Digraph V) (g : V → ℤ) (v : V) : ℤ :=\n  (∑ u, if G.Adj u v then g u else 0) - (∑ u, if G.Adj v u then g u else 0)\n\n/-- A consecutive bijection with a common weight. For an oriented graph\nthis weight equals zero. -/\ndef DDMOGEqualCounts.IsDDMLabeling {V : Type} [Fintype V]\n    (G : Digraph V) (g : V → ℤ) : Prop :=\n  Set.BijOn g Set.univ (Set.Icc (1 : ℤ) (Fintype.card V : ℤ)) ∧\n    ∃ k : ℕ, ∀ v, weight G g v = (k : ℤ)\n\n/-- The first coordinate identifies one of the s disjoint directed cycles. -/\ndef DDMOGEqualCounts.cycles (s L : ℕ) [NeZero L] : Digraph (Fin s × Fin L) :=\n  ⟨fun x y => y = (x.1, x.2 + 1)⟩\n\n/-- Definition 1.4 at shift zero. Keep both internal arc sets and join\nopposite signed weights to the base label of their magnitude. -/\nnoncomputable def DDMOGEqualCounts.weightedSum {V W : Type} [Fintype W]\n    (G : Digraph V) (g : V → ℤ) (H : Digraph W) (h : W → ℤ) : Digraph (V ⊕ W) where\n  Adj\n    | .inl v, .inl u => G.Adj v u\n    | .inr x, .inr y => H.Adj x y\n    | .inl v, .inr x => weight H h x = -g v\n    | .inr x, .inl v => weight H h x = g v\n\nopen Classical in\n/-- Definition 1.5 with exactly s distinct base vertices incident to cross arcs. -/\ndef DDMOGEqualCounts.Attaches {V W : Type} [Fintype V] [Fintype W] (s : ℕ)\n    (G : Digraph V) (g : V → ℤ) (H : Digraph W) (h : W → ℤ) : Prop :=\n  Set.BijOn h Set.univ\n    (Set.Icc ((Fintype.card V : ℤ) + 1) ((Fintype.card V : ℤ) + Fintype.card W)) ∧\n  (∀ x, weight H h x = 0 ∨ ∃ v, |weight H h x| = g v) ∧\n  let joined := weightedSum G g H h\n  Std.Asymm joined.Adj ∧\n  IsDDMLabeling joined (Sum.elim g h) ∧\n  (Finset.univ.filter fun v => ∃ x,\n    joined.Adj (.inl v) (.inr x) ∨ joined.Adj (.inr x) (.inl v)).card = s\n\n/-- Feasible common lengths use s cycles and s attachment vertices on the\nsame specified base with its given labeling. -/\ndef DDMOGEqualCounts.feasibleLengths {V : Type} [Fintype V] (s : ℕ)\n    (G : Digraph V) (g : V → ℤ) : Set ℕ :=\n  {L | ∃ hL : 3 ≤ L, letI : NeZero L := ⟨by omega⟩\n    ∃ h, Attaches s G g (cycles s L) h}\n\n/-- Question 1.10 when the number of cycles equals the number of attachment\nvertices. Length four is attained and lower-bounds all feasible lengths. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (s : ℕ), 0 < s → ∀ {V : Type} [Fintype V] (G : Digraph V) (g : V → ℤ),\n    Std.Asymm G.Adj → DDMOGEqualCounts.IsDDMLabeling G g → s ≤ Fintype.card V →\n    IsLeast (DDMOGEqualCounts.feasibleLengths s G g) 4\n",
+    "state": "preparing",
+    "target_digest": "c09136d38c6fe9322699f70bd8a749c46aed3221e00d72af1e4378d084c30b97"
+  },
+  "target_id": "proposition"
+}
