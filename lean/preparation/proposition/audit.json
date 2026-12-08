@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The base may have isolated vertices or several components. Order exactly s is included.",
+      "clause": "fixed-base",
+      "conclusion": "The least-length claim applies to the given graph and labeling.",
+      "definitions": "Asymmetric adjacency encodes an orientation of a simple graph. DDM labeling means a consecutive bijection and a common incoming-minus-outgoing weight.",
+      "dependencies": "Definitions 1.1, 1.2 and 1.5 of arXiv:2611.10196v1. The label-weighted sum of the weights cancels arc by arc, so positivity forces the common weight to be zero. This permits the Lean natural-number constant.",
+      "hypotheses": "s is positive and the base order is at least s. Definition 1.5 fixes f₀ and the weighted sum retains it.",
+      "nonvacuity": "The edgeless base on Fin s labeled by i+1 is eligible for every positive s. The proof also works with every eligible base and its given labeling.",
+      "quantifiers": "The target quantifies over all positive s and over each finite vertex type, base graph and specified labeling satisfying the premises.",
+      "scope_and_credit": "The four paper authors pose Question 1.10 for positive p and s. The fixed-base statement here specializes to p=s and makes the base and labeling explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length condition excludes loops and two-cycles. At an ornament vertex, the predecessor and successor are distinct, so injectivity makes the cycle weight nonzero.",
+      "clause": "cycles-and-labeling",
+      "conclusion": "A feasible length is witnessed by exactly s directed cycles and a single labeling of their vertices.",
+      "definitions": "The first coordinate selects the cycle. Successor in Fin L is cyclic. Attaches requires an integer bijection from the entire ornament onto Icc (n+1) (n+sL).",
+      "dependencies": "Definitions 1.4–1.5 and Question 1.10. The ambient finite type for the ornament has cardinality sL.",
+      "hypotheses": "Length L≥3 is enforced in feasibleLengths. The sum type separates base vertices and ornament vertices.",
+      "nonvacuity": "At L=4 the formal witness labels all s cycles bijectively with the required interval.",
+      "quantifiers": "Fin s × Fin L indexes all cycle vertices. An existential labeling is chosen on their whole union for each feasible L on the given base.",
+      "scope_and_credit": "These are the authors' directed cycle ornaments with the equal-count specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero internal weight would create no cross arc because base labels are positive. Both internal arc sets are retained also when the base is edgeless.",
+      "clause": "unshifted-weighted-sum",
+      "conclusion": "The combined digraph must be oriented and the combined labeling must be DDM.",
+      "definitions": "The weight uses the sum of incoming labels minus the sum of outgoing labels, which is predecessor minus successor on a directed cycle. Attaches enforces zero or a magnitude equal to a base label.",
+      "dependencies": "Definitions 1.1 and 1.4–1.5, with the sign convention also explicit in the construction after Theorem 2.4.",
+      "hypotheses": "The base has positive labels 1 through n. The shift is zero. Accompanying labeling is Sum.elim g h.",
+      "nonvacuity": "The constructed squares satisfy the cross-arc balance at each used base label.",
+      "quantifiers": "The four adjacency clauses apply to every ordered pair of base or ornament vertices.",
+      "scope_and_credit": "The source credits its weighted sum to reference [1] and the ornament definition to reference [2].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=s all base vertices attach. Several ornament vertices may attach to the same base vertex.",
+      "clause": "attachment-count",
+      "conclusion": "The ornament attaches at exactly s base vertices.",
+      "definitions": "Each qualifying vertex contributes once. By base-label injectivity the same count equals the number of occupied positive weight magnitudes.",
+      "dependencies": "Definition 1.5 counts vertices in G adjacent to H.",
+      "hypotheses": "The join is oriented, its combined labeling is DDM, and the magnitude condition holds.",
+      "nonvacuity": "The pinned square construction realizes magnitudes 1 through s on every eligible base.",
+      "quantifiers": "The finset filters all base vertices by existence of a cross arc of either orientation.",
+      "scope_and_credit": "This is the attachment count s of Question 1.10 and its definition in the cited source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n=s and s=1 cases are included. The source's Corollary 2.9 treats the existential case p=s=4 and Proposition 2.7 gives square attainment for p=s=6 on bases of order at least 11.",
+      "clause": "least-common-length",
+      "conclusion": "The optimum is exactly 4. The pinned theorem rules out triangles in the entire diagonal range.",
+      "definitions": "Membership is an eligible length of at least 3 together with a labeling satisfying Attaches. IsLeast combines attainment with the lower bound.",
+      "dependencies": "DDMOGSquareDiagonal.square_ornaments_and_diagonal, at b89bb4cfce96ac716857dc8d6ff588befbf65ffd, lines 295–338. The fixed-base square equivalence and equal-count lower bound are used.",
+      "hypotheses": "Apply the fixed-base equivalence of the pinned theorem at p=s and the same base of order n≥s. Its second clause gives the lower bound at p=s.",
+      "nonvacuity": "The independently compiled wishpool_solution supplies both conjuncts of IsLeast and depends only on propext, Classical.choice and Quot.sound.",
+      "quantifiers": "For each eligible base, 4 belongs to the feasible set and every length in that set is at least 4.",
+      "scope_and_credit": "Aceska, Lort, Ripperger and Wilcher pose the original minimization. TrureTuring proves the all-positive diagonal with the sharp base-order condition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "53f381058786487520e3da23d56a013a1e2b2e4c33d2424f862959ceb45b578b",
+  "repository": "lean4human/L4H-20261208-191245-C42F-DDMOGEqualCountsMinimumCycleLength",
+  "reviewer_operation": "site-review-I90BCrWTfPoY0Jy1ZnpaEumFyYibOdGl4yFbhaAXBF8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed arXiv v1 PDF and HTML agree on the four authors and the text of Question 1.10. Its given positive parameters p and s allow the diagonal restriction p=s. Definitions 1.4–1.5 make attachability a property of the specified labeled DDM base and its unshifted weighted sum. The condition n≥s is necessary to have s distinct attachment vertices, and the upstream theorem proves attainment at this sharp bound. Definitions 1.1–1.2 supply the orientation and DDM labeling. The frozen manuscript, its publication preparation and both publication languages agree on this scope. The source gives individual diagonal results in §2.4. The pinned TrureTuring result supplies the full diagonal proof. The independently recompiled solution uses the fixed-base parts of that theorem and proves the official frozen target.",
+  "source_digest": "332c3f4612487a793694d277c04faf16179d189a772a7dd061d9c51199a74588",
+  "target_id": "proposition"
+}
